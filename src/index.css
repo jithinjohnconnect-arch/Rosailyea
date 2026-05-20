@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 10% 98%;
+    --foreground: 160 20% 10%;
+
+    --card: 150 10% 96%;
+    --card-foreground: 160 20% 10%;
+
+    --popover: 150 10% 98%;
+    --popover-foreground: 160 20% 10%;
+
+    --primary: 158 42% 18%;
+    --primary-foreground: 150 10% 98%;
+
+    --secondary: 150 10% 92%;
+    --secondary-foreground: 160 20% 10%;
+
+    --muted: 150 10% 92%;
+    --muted-foreground: 160 10% 40%;
+
+    --accent: 42 45% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
+    --ring: 158 42% 18%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 20% 6%;
+    --foreground: 150 10% 95%;
+    --card: 160 18% 10%;
+    --card-foreground: 150 10% 95%;
+    --popover: 160 18% 10%;
+    --popover-foreground: 150 10% 95%;
+    --primary: 158 42% 30%;
+    --primary-foreground: 150 10% 98%;
+    --secondary: 160 15% 15%;
+    --secondary-foreground: 150 10% 90%;
+    --muted: 160 10% 18%;
+    --muted-foreground: 150 8% 60%;
+    --accent: 42 45% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 160 10% 18%;
+    --input: 160 10% 18%;
+    --ring: 158 42% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    @apply tracking-[0.2em] uppercase;
+  }
+
+  .card-elevated {
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.05);
+    @apply rounded-lg bg-card;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-10 py-5 text-lg font-bold rounded-lg
+      transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-xl;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground w-full py-4 rounded-lg shadow-lg
+      transition-all duration-200 font-semibold text-lg hover:opacity-90 active:scale-[0.98];
+  }
+}
